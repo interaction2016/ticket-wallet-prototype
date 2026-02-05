@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile Playslip</title>
+
+  <style>
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      background:#000;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    }
+
+    /* Phone-sized canvas */
+    .phone{
+      width:402px;
+      height:874px;
+      position:relative;
+      overflow:hidden;
+      background:#f4f4f4;
+    }
+
+    /* Fullscreen image */
+    .playslip-image{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:#f4f4f4; /* matches the light UI behind it */
+    }
+
+    /* Close button (black line treatment) */
+    .close-btn{
+      position:absolute;
+      top:20px;
+      left:16px;
+      width:42px;
+      height:42px;
+      border-radius:999px;
+      background:rgba(255,255,255,.75);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      text-decoration:none;
+      border:1px solid rgba(0,0,0,.15);
+    }
+
+    .close-btn:hover{
+      background:rgba(255,255,255,.9);
+    }
+
+    .close-btn:active{
+      transform:scale(.96);
+    }
+
+    /* X icon */
+    .close-btn svg{
+      width:18px;
+      height:18px;
+      stroke:#000;
+      stroke-width:3;
+      stroke-linecap:round;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="phone">
+    <!-- Playslip image -->
+    <img
+      src="mobile-playslip.png"
+      alt="Mobile Playslip"
+      class="playslip-image"
+    />
+
+    <!-- Visible Close Button -->
+    <a
+      href="wallet.html"
+      class="close-btn"
+      aria-label="Close and return to Ticket Wallet"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="6" y1="6" x2="18" y2="18" />
+        <line x1="18" y1="6" x2="6" y2="18" />
+      </svg>
+    </a>
+  </div>
+</body>
+</html>
